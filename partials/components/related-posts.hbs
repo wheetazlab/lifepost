@@ -3,7 +3,8 @@
     {{#get "posts" filter="tags:[{{primary_tag.slug}}]+id:-{{comment_id}}" limit="3" include="tags"}}
         {{#if posts.length}}
             <section class="gh-lp-related gh-canvas">
-                <h2 class="gh-lp-related-heading"{{#if primary_tag.accent_color}} style="color: {{primary_tag.accent_color}};"{{/if}}>{{t "More from {tag}" tag=primary_tag.name}}</h2>
+                {{!-- Inside #get the context is the query result, so the post's own tag is one level up --}}
+                <h2 class="gh-lp-related-heading"{{#if ../primary_tag.accent_color}} style="color: {{../primary_tag.accent_color}};"{{/if}}>{{t "More from {tag}" tag=../primary_tag.name}}</h2>
                 <div class="gh-lp-related-grid">
                     {{#foreach posts}}
                         <a class="gh-lp-related-card" href="{{url}}">
