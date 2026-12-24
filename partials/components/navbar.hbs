@@ -12,7 +12,11 @@
                     {{#if @site.logo}}
                         <img src="{{@site.logo}}" alt="{{@site.title}}">
                     {{else}}
-                        {{@site.title}}
+                        {{#match @site.title "SWheet Bytes"}}
+                            <img src="{{asset "images/swheet-bytes-logo.svg"}}" alt="{{@site.title}}" width="300" height="92">
+                        {{else}}
+                            {{@site.title}}
+                        {{/match}}
                     {{/if}}
                 </a>
             </div>

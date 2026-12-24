@@ -62,6 +62,12 @@
     </script>
 
     {{ghost_head}}
+
+    {{!-- Brand package for one site (logo, icon, colours); other sites are unaffected --}}
+    {{#match @site.title "SWheet Bytes"}}
+        <link rel="stylesheet" href="{{asset "built/brand-swheet-bytes.css"}}">
+        {{#unless @site.icon}}<link rel="icon" type="image/png" sizes="256x256" href="{{asset "images/swheet-bytes-icon.png"}}">{{/unless}}
+    {{/match}}
 </head>
 
 <body class="{{body_class}}{{{block "body_class"}}} is-font-sans{{#match @custom.typography "Narrow"}} is-font-narrow{{/match}} theme-lp">
