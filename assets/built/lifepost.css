@@ -189,6 +189,17 @@ body.theme-lp .gh-head-lp .gh-head-link {
 
 /* Mobile open menu: theme-aware background + legible text in dark mode */
 @media (max-width: 767px) {
+    /* The sticky rule above ties with upstream's `.is-head-open#gh-head` and wins
+       by load order, leaving the open menu sticky, in page flow and under other
+       layers. Restore the full-screen fixed layer. */
+    body.theme-lp #gh-head.gh-head-lp.is-head-open {
+        position: fixed;
+        inset: 0;
+        height: 100%;
+        z-index: 3999999;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
     body.theme-lp .is-head-open#gh-head,
     body.theme-lp .is-head-open#gh-head .gh-head-actions {
         background-color: var(--sw-bg) !important;
@@ -1143,6 +1154,8 @@ body.theme-lp .gh-lp-tier-header { display: block; }
         left: 0;
         right: 0;
         overflow: hidden;
+        /* The hidden menu lies over the burger: never let it take a tap */
+        pointer-events: none;
     }
 }
 
