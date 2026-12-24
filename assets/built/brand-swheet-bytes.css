@@ -1,0 +1,14 @@
+/* SWheet Bytes brand: loaded by default.hbs only when the site title is "SWheet Bytes".
+   After ghost_head, so it overrides the Design settings and the Ghost accent colour. */
+
+/* Brand colours, from the Chrome logo: steel, navy and electric blue */
+:root{--ghost-accent-color:#2b5fd9;--sw-accent:#2b5fd9;--sw-on-accent:#ffffff;--background-color:#f3f6fb;--sw-bg:#f3f6fb;--sw-bg-elevated:#ffffff;--sw-bg-subtle:#e4eaf4;--sw-text:#111a2e;--sw-text-muted:#4f5d78;--sw-border:rgba(29,58,148,.14);--sw-border-strong:rgba(29,58,148,.28);--sw-code-bg:#0d1428;--sw-code-text:#e3e9f3}
+html[data-theme="dark"]{--ghost-accent-color:#5b96ff;--sw-accent:#5b96ff;--sw-on-accent:#0a0f1e;--background-color:#0a0f1e;--sw-bg:#0a0f1e;--sw-bg-elevated:#121a2e;--sw-bg-subtle:#1a2540;--sw-text:#eef3fb;--sw-text-muted:#a5b3cb;--sw-border:rgba(159,186,255,.14);--sw-border-strong:rgba(159,186,255,.3)}
+/* The logo is a wide pixel-art lockup: size it by width and let the header grow */
+body.theme-lp #gh-head:not(.is-head-open){height:auto;padding-top:10px;padding-bottom:10px}
+body.theme-lp #gh-head .gh-head-logo img{width:300px!important;height:auto!important;max-width:100%!important;max-height:none!important}
+@media(max-width:767px){body.theme-lp #gh-head .gh-head-logo img{width:230px!important}body.theme-lp #gh-head .gh-head-brand{height:74px}body.theme-lp #gh-head:not(.is-head-open) .gh-head-inner{gap:0}}
+body.theme-lp .gh-hero-logo{display:none}
+html[data-theme="dark"] body.theme-lp #gh-head.is-head-open .gh-burger::before,html[data-theme="dark"] body.theme-lp #gh-head.is-head-open .gh-burger::after{background-color:var(--sw-text)}
+/* Darker letters for the light theme */
+html:not([data-theme="dark"]) body.theme-lp .gh-head-logo img { content: url("../images/swheet-bytes-logo-light.svg"); }
