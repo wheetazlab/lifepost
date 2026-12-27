@@ -1174,3 +1174,18 @@ body.theme-lp .gh-lp-tier-header { display: block; }
         max-width: calc(100% - 88px); /* 88px = search (40) + burger (40) + 8 gap */
     }
 }
+
+/* ---------------- Mermaid diagrams ---------------- */
+body.theme-lp .gh-content pre[hidden] { display: none; }
+body.theme-lp .gh-lp-mermaid:empty { display: none; }
+body.theme-lp .gh-content .gh-lp-mermaid {
+    padding: 24px 16px;
+    text-align: center;
+    background: var(--sw-bg-elevated);
+    border: 1px solid var(--sw-border);
+    border-radius: 14px;
+    overflow-x: auto;
+}
+body.theme-lp .gh-lp-mermaid svg { display: block; height: auto; margin: 0 auto; }
+body.theme-lp .gh-lp-mermaid .cluster rect { rx: 12px; ry: 12px; }
+body.theme-lp .gh-lp-mermaid .node rect { rx: 10px; ry: 10px; }
