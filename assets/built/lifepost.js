@@ -129,6 +129,70 @@
         updateProgress();
     }
 
+    /* ---------------- Mermaid diagrams ---------------- */
+    // A code block with the language "mermaid" is drawn as a diagram. The library
+    // (assets/built/mermaid.min.js, 13.0.0) loads only on pages that have one.
+    // Flowcharts can use the classes below (A:::ai); they follow light and dark mode.
+    var mermaidSrc = doc.currentScript && doc.currentScript.getAttribute('data-mermaid');
+    var mermaidCode = doc.querySelectorAll('.gh-content pre > code.language-mermaid');
+    if (mermaidSrc && mermaidCode.length) {
+        var diagrams = Array.prototype.map.call(mermaidCode, function (code) {
+            var box = doc.createElement('div');
+            box.className = 'gh-lp-mermaid kg-width-wide';
+            var pre = code.parentNode;
+            pre.parentNode.insertBefore(box, pre);
+            return { box: box, pre: pre, source: code.textContent.trim() };
+        });
+        var palettes = {
+            light: { person: '#ffe3ef,#d6336c', ai: '#ece5ff,#7048e8', app: '#dfeaff,#2b5fd9', net: '#fff0db,#d9730d',
+                     data: '#dcf5e8,#0c8f5a', good: '#dcf5e8,#0c8f5a', bad: '#ffe3e3,#d6303a', plain: '#ffffff,#8a99b5',
+                     text: '#111a2e', line: '#5a6b8c', group: '#f3f6fb', groupLine: '#b9c6de', label: '#ffffff' },
+            dark: { person: '#3a1730,#ff6fae', ai: '#271d52,#a78bfa', app: '#142a55,#5b96ff', net: '#3b2710,#ffa94d',
+                    data: '#0e3529,#3ddc97', good: '#0e3529,#3ddc97', bad: '#411a22,#ff7b86', plain: '#1a2540,#7f93b8',
+                    text: '#eef3fb', line: '#8fa3c7', group: '#0f1830', groupLine: '#33456e', label: '#121a2e' }
+        };
+        var drawn = 0;
+        var draw = function () {
+            var c = palettes[root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'];
+            var fill = c.app.split(',')[0], stroke = c.app.split(',')[1];
+            var run = ++drawn;
+            window.mermaid.initialize({
+                startOnLoad: false, securityLevel: 'strict', theme: 'base',
+                fontFamily: 'Arial, Helvetica, sans-serif',
+                flowchart: { curve: 'basis', useMaxWidth: true, padding: 14, nodeSpacing: 36, rankSpacing: 46, wrappingWidth: 380 },
+                themeVariables: {
+                    fontSize: '16px', background: 'transparent', primaryColor: fill, primaryBorderColor: stroke,
+                    primaryTextColor: c.text, textColor: c.text, lineColor: c.line, clusterBkg: c.group,
+                    clusterBorder: c.groupLine, titleColor: c.text, edgeLabelBackground: c.label
+                }
+            });
+            var classes = ['person', 'ai', 'app', 'net', 'data', 'good', 'bad', 'plain'].map(function (name) {
+                var pair = c[name].split(',');
+                return 'classDef ' + name + ' fill:' + pair[0] + ',stroke:' + pair[1] + ',stroke-width:2px,color:' + c.text;
+            }).join('\n');
+            diagrams.reduce(function (before, d, i) {
+                return before.then(function () {
+                    var source = /^(flowchart|graph)\b/.test(d.source) ? d.source + '\n' + classes : d.source;
+                    return window.mermaid.render('gh-lp-mermaid-' + run + '-' + i, source);
+                }).then(function (out) {
+                    if (run !== drawn) return;
+                    d.box.innerHTML = out.svg;
+                    // On a phone a wide chart scrolls sideways instead of becoming unreadable.
+                    var svg = d.box.querySelector('svg');
+                    svg.style.minWidth = Math.round(svg.viewBox.baseVal.width * 0.72) + 'px';
+                    d.pre.hidden = true;
+                }).catch(function () { /* the code block stays visible */ });
+            }, Promise.resolve());
+        };
+        var library = doc.createElement('script');
+        library.src = mermaidSrc;
+        library.onload = function () {
+            draw();
+            new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        };
+        doc.head.appendChild(library);
+    }
+
     /* ---------------- Copy-to-clipboard + language chip for code blocks ---------------- */
     var codeBlocks = doc.querySelectorAll('.gh-content pre');
     codeBlocks.forEach(function (pre) {
