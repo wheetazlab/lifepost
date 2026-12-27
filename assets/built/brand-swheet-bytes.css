@@ -12,3 +12,10 @@ body.theme-lp .gh-hero-logo{display:none}
 html[data-theme="dark"] body.theme-lp #gh-head.is-head-open .gh-burger::before,html[data-theme="dark"] body.theme-lp #gh-head.is-head-open .gh-burger::after{background-color:var(--sw-text)}
 /* Darker letters for the light theme */
 html:not([data-theme="dark"]) body.theme-lp .gh-head-logo img { content: url("../images/swheet-bytes-logo-light.svg"); }
+/* Pictures: the whole hero shows (only very tall photos are trimmed), and pictures and charts line up with the text */
+body.post-template.theme-lp .gh-article-image img,body.page-template.theme-lp .gh-article-image img{height:auto;max-height:760px}
+@media(max-width:767px){body.post-template.theme-lp .gh-article-image img,body.page-template.theme-lp .gh-article-image img{max-height:460px}}
+body.theme-lp .gh-content>.kg-image-card.kg-width-wide,body.theme-lp .gh-content>.gh-lp-mermaid.kg-width-wide{grid-column:main}
+body.theme-lp .gh-content>.kg-image-card.kg-width-wide .kg-image{width:100%;height:auto}
+body.theme-lp .gh-content .kg-image-card .kg-image{border-radius:var(--sw-radius)}
+body.theme-lp .gh-content>.kg-image-card:not(.kg-width-wide):not(.kg-width-full) .kg-image{width:auto;max-width:100%;height:auto;margin-left:auto;margin-right:auto}
